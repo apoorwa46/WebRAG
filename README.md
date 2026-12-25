@@ -483,7 +483,7 @@ Potential improvements include:
 ![Document Library](screenshots/Document%20Library.png)
 
 ### RAG Chat
-![RAG Chat](screenshots/Rag%20chat.png)
+![RAG Chat](screenshots/Rag%20Chat.png)
 
 ### History
 ![Source Citations](screenshots/History.png)
