@@ -1,8 +1,18 @@
 
+# import requests
+
+# OLLAMA_URL = "http://localhost:11434/api/chat"
+# MODEL_NAME = "qwen2.5:3b"
+
+import os
 import requests
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL_NAME = "qwen2.5:3b"
+OLLAMA_URL = os.getenv(
+    "OLLAMA_URL",
+    "http://localhost:11434/api/chat"
+)
+
+MODEL_NAME = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
 
 SYSTEM_PROMPT = """
