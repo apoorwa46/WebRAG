@@ -477,16 +477,16 @@ Potential improvements include:
 ## Application Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/Dashboard.png)
 
 ### Document Library
-![Document Library](screenshots/documents.png)
+![Document Library](screenshots/Document Library.png)
 
 ### RAG Chat
-![RAG Chat](screenshots/rag-chat.png)
+![RAG Chat](screenshots/Rag chat.png)
 
-### Source Citations
-![Source Citations](screenshots/citations.png)
+### History
+![Source Citations](screenshots/History.png)
 
 ## 15. Author
 
