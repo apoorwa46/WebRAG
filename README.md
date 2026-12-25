@@ -480,10 +480,10 @@ Potential improvements include:
 ![Dashboard](screenshots/Dashboard.png)
 
 ### Document Library
-![Document Library](screenshots/Document Library.png)
+![Document Library](screenshots/Document%20Library.png)
 
 ### RAG Chat
-![RAG Chat](screenshots/Rag chat.png)
+![RAG Chat](screenshots/Rag%20chat.png)
 
 ### History
 ![Source Citations](screenshots/History.png)
