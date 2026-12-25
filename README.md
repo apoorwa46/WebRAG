@@ -474,15 +474,19 @@ Potential improvements include:
 - Deployment and production monitoring.
 
 ## 13. Screenshots
+## Application Screenshots
 
-| Dashboard | Document Ingestion |
-|---|---|
-| `screenshots/dashboard.png` | `screenshots/ingestion.png` |
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-| RAG Chat | Document Library |
-|---|---|
-| `screenshots/chat.png` | `screenshots/document-library.png` |
+### Document Library
+![Document Library](screenshots/documents.png)
 
+### RAG Chat
+![RAG Chat](screenshots/rag-chat.png)
+
+### Source Citations
+![Source Citations](screenshots/citations.png)
 
 ## 15. Author
 
