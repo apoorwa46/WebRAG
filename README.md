@@ -406,6 +406,144 @@ For interactive API testing, visit:
 
 `http://127.0.0.1:8000/docs`
 
+## Docker Setup
+
+WebRAG supports Docker-based deployment using Docker Compose. The frontend and backend run in separate containers, while Ollama runs locally on the host machine to provide LLM inference.
+
+### Prerequisites
+
+Before running WebRAG with Docker, ensure you have:
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+- [Ollama](https://ollama.com/) installed on your machine.
+- Qwen 2.5 3B model downloaded.
+
+Pull the model if you haven't already:
+
+```bash
+ollama pull qwen2.5:3b
+```
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/WebRAG.git
+cd WebRAG
+```
+
+Replace `YOUR_USERNAME` with your GitHub username.
+
+### 2. Configure Ollama
+
+WebRAG uses Ollama running on the host machine rather than inside a Docker container.
+
+Configure Ollama to accept connections from Docker containers.
+
+On Windows PowerShell:
+
+```powershell
+[Environment]::SetEnvironmentVariable(
+    "OLLAMA_HOST",
+    "0.0.0.0:11434",
+    "User"
+)
+```
+
+Restart Ollama after setting the environment variable.
+
+Verify that Ollama is running:
+
+```powershell
+Invoke-RestMethod http://localhost:11434/api/tags
+```
+
+Ensure that `qwen2.5:3b` appears in the available models.
+
+### 3. Build Docker Images
+
+From the project root directory:
+
+```bash
+docker compose build
+```
+
+This builds:
+
+- React frontend using Node.js and Nginx.
+- FastAPI backend with Python dependencies.
+- Sentence Transformers and FAISS dependencies for RAG processing.
+
+### 4. Start the Application
+
+```bash
+docker compose up -d
+```
+
+Docker Compose starts the frontend and backend containers.
+
+### 5. Access WebRAG
+
+Once the containers are running, access the application:
+
+| Component | URL |
+|---|---|
+| Frontend | http://localhost:8080 |
+| Backend API | http://localhost:8001 |
+| API Documentation | http://localhost:8001/docs |
+| Health Check | http://localhost:8001/api/health |
+
+### 6. Verify Container Status
+
+```bash
+docker compose ps
+```
+
+View backend logs:
+
+```bash
+docker compose logs -f backend
+```
+
+View frontend logs:
+
+```bash
+docker compose logs -f frontend
+```
+
+### 7. Stop the Application
+
+```bash
+docker compose down
+```
+
+To start it again:
+
+```bash
+docker compose up -d
+```
+
+### Persistent Storage
+
+WebRAG uses persistent storage to retain application data across container restarts.
+
+- **SQLite:** Stores document metadata and query history.
+- **JSON:** Stores scraped document content.
+- **FAISS:** Stores vector indexes and chunk metadata.
+- **Hugging Face Cache:** Stores downloaded embedding models.
+
+The backend storage directory is mounted from the host machine, while the embedding model cache uses a Docker named volume.
+
+### Architecture
+
+- **Frontend:** React + Nginx (Docker)
+- **Backend:** FastAPI (Docker)
+- **Vector Database:** FAISS
+- **Metadata Database:** SQLite
+- **Embeddings:** Sentence Transformers (`all-MiniLM-L6-v2`)
+- **LLM:** Qwen 2.5 3B through Ollama (Host Machine)
+
+**Note:** Ollama and the Qwen model are not included in the Docker images. They must be installed and running separately on the host machine.
+
 ## 9. Storage Design
 
 WebRAG uses different storage systems for different purposes.
