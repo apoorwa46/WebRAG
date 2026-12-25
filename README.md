@@ -242,7 +242,7 @@ Install the following:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/apoorwa46/WebRAG
 cd WebRAG
 ```
 
@@ -475,8 +475,6 @@ Potential improvements include:
 
 ## 13. Screenshots
 
-Application screenshots will be added here.
-
 | Dashboard | Document Ingestion |
 |---|---|
 | `screenshots/dashboard.png` | `screenshots/ingestion.png` |
@@ -485,17 +483,12 @@ Application screenshots will be added here.
 |---|---|
 | `screenshots/chat.png` | `screenshots/document-library.png` |
 
-## 14. Demo Video
-
-Project demonstration video:
-
-**[Add YouTube or other demo video link here]**
 
 ## 15. Author
 
-**[Your Name]**
+**[APOORWA KUMAR]**
 
-GitHub: [Your GitHub Profile](https://github.com/apoorwa46)
+GitHub: (https://github.com/apoorwa46)
 
 ---
 
